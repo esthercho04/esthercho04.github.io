@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Esther — Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── Tokens ── */
+    :root {
+      --bg:        #250147;
+      --surface:   #161b22;
+      --border:    #21262d;
+      --text:      #e6edf3;
+      --muted:     #7d8590;
+      --accent:    #ffffff;
+      --accent-dim:#010101;
+      --serif:     'DM Serif Display', serif;
+      --sans:      'Inter', sans-serif;
+      --mono:      'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-image: url("blue-gradient.jpg") ;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2.5rem;
+      background: rgba(1, 2, 7, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-name {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Sections ── */
+    section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 7rem 2rem;
+    }
+
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 8rem;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-heading {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 1.2;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      color: var(--text);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      background: var(--accent);
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .hero-body {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 580px;
+      line-height: 1.8;
+    }
+
+    .hero-body strong {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    /* ── About ── */
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+
+
+    .about-text {
+      font-size: 1.05rem;
+      /* color: var(--muted); */
+      line-height: 1.85;
+    }
+
+    .about-text p + p { margin-top: 1.25rem; }
+
+
+
+    /* ── Projects ── */
+    .projects-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 0;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem 2rem;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover { border-color: var(--accent); }
+
+    .project-tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    .project-title {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .project-stack {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .stack-pill {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.55rem;
+      border-radius: 3px;
+    }
+
+    /* ── Contact ── */
+    .contact-heading {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 400;
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-body {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 480px;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-dim);
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+
+    .contact-link:hover { border-color: var(--accent); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Fade-in on scroll ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { opacity: 1; transform: none; }
+      .cursor { animation: none; }
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.25rem; }
+      section { padding: 5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <span class="nav-name">esther.dev</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="base.pdf">Resume</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <h1 class="hero-heading">
+      Hi, I am Esther<span class="cursor"></span>
+    </h1>
+    <p class="hero-body">
+      A software developer who finds herself most alive when
+      <strong>debugging something that shouldn't be broken</strong>,
+      building pipelines that actually run clean, and shipping features
+      that end up in someone's hands. From LLM evaluation tools and
+      SQL analytics dashboards to a soil-sampling app used in real
+      fields, I gravitate toward work where
+      <strong>the output means something</strong>.
+    </p>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <p class="section-label fade-in">About</p>
+    <div class="about-text fade-in">
+      <p>
+        I'm a Computer Science student at Simon Fraser University and a
+        Software Developer Co-op at Miraterra Technologies, a precision
+        agriculture startup in Vancouver. My work spans full-stack
+        development, data pipelines, and LLM tooling.
+      </p>
+      <p>
+        Outside of my day-to-day, I lead a team of five developers at
+        SFU's MIS Association, where we're building the organization's
+        first web platform from scratch, including payment processing
+        infrastructure.
+      </p>
+      <p>
+        I'm drawn to problems that sit at the intersection of data and
+        real-world decisions: cleaner pipelines, tighter feedback loops,
+        and software that holds up when it actually matters.
+      </p>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <p class="section-label fade-in">Projects</p>
+    <div class="projects-grid">
+
+
+      <div class="project-card fade-in" onclick="window.open('https://github.com/meirimzh/ai-song-recommender.git')" style="cursor: pointer;">
+        <span class="project-tag">Machine Learning</span>
+        <h3 class="project-title">Music Recommendation System</h3>
+        <p class="project-desc">
+            Built a full-stack music recommendation system using K-means clustering to process 
+            and analyze audio feature datasets, grouping songs and generating targeted recommendations 
+            based on user input. Integrated a user rating system to capture satisfaction feedback and 
+            improve recommendation ranking over time, presenting results through a responsive web interface 
+            built with Python, JavaScript, and CSS.
+        </p>
+        <div class="project-stack">
+          <span class="stack-pill">Python</span>
+          <span class="stack-pill">K-means</span>
+          <span class="stack-pill">Javascript</span>
+          <span class="stack-pill">HTML/CSS</span>
+          <span class="stack-pill">Flask</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in" onclick="window.open('https://github.com/esthercho04/Turbo-Car.git')" style="cursor: pointer;">
+        <span class="project-tag">Robotics</span>
+        <h3 class="project-title">Turbo Car</h3>
+
+        <p class="project-desc">
+            Built a browser-controlled robot car from scratch on a Raspberry Pi, 
+            writing low-level motor control logic in C and wiring GPIO pins to drive hardware 
+            directly. Developed a Python Flask server to handle real-time control commands and 
+            stream live video using an MJPEG pipeline via Picamera2. The entire system is operated 
+            from a browser-based D-pad interface built with HTML and CSS, with no app install required.
+        </p>
+        <div class="project-stack">
+          <span class="stack-pill">Python</span>
+          <span class="stack-pill">C</span>
+          <span class="stack-pill">Flask</span>
+          <span class="stack-pill">Raspberry Pi</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2 class="contact-heading fade-in">Let's connect.</h2>
+    <p class="contact-body fade-in">
+      Whether it's a role, a project, or just a good conversation about
+      software, feel free to reach out.
+    </p>
+    <div class="contact-links fade-in">
+      <a class="contact-link" href="ejc17@sfu.ca">Email</a>
+      <a class="contact-link" href="https://www.linkedin.com/in/esthercho04/" target="_blank">LinkedIn</a>
+      <a class="contact-link" href="https://github.com" target="_blank">GitHub</a>
+    </div>
+  </section>
+
+  <footer>
+    built by esther &nbsp;·&nbsp; 2025
+  </footer>
+
+  <script>
+    // Fade-in on scroll
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      }),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
