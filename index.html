@@ -6,6 +6,16 @@
   <title>Esther — Developer</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <style>
+
+    /* for custom font */
+    @font-face{
+      font-family:'Bobby Jones';
+      src:url('bobby-jones-soft.otf');
+
+    }
+
+
+
     /* ── Tokens ── */
     :root {
       --bg:        #250147;
@@ -53,6 +63,7 @@
     .nav-name {
       font-family: var(--mono);
       font-size: 0.85rem;
+      color:white;
       color: var(--accent);
       letter-spacing: 0.04em;
     }
@@ -85,12 +96,28 @@
     }
 
     /* ── Hero ── */
+    /* use # for ids: anchors and JavaScript */
     #hero {
       min-height: 100vh;
+      max-width: 1200px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       padding-top: 8rem;
+    }
+
+    .hero-line{
+      font-family:'Bobby Jones',serif;
+      font-size: clamp(3rem, 9vw, 9rem);
+      line-height:0.9;
+      margin:0;
+    }
+    .hero-line-indent{
+      padding-left:1.5em; /* have it indented */
+      font-family:'Bobby Jones',serif;
+      font-size: clamp(3rem, 9vw, 9rem);
+      line-height:0.9;
+      margin:0;
     }
 
     .eyebrow {
@@ -104,7 +131,8 @@
 
     .hero-heading {
       font-family: var(--serif);
-      font-size: clamp(2.4rem, 6vw, 4rem);
+      /* clamp resizes to screen */
+      font-size: clamp(2.4rem, 6vw, 4rem); 
       line-height: 1.2;
       font-weight: 400;
       margin-bottom: 2rem;
@@ -299,13 +327,10 @@
 
   <!-- Hero -->
   <section id="hero">
-    <h1 class="hero-heading">
-      Hi, I am Esther<span class="cursor"></span>
-    </h1>
-    <p class="hero-body">
-      A developer who finds excitement in moving a product <strong>from an idea to 
-      something real</strong> and <strong>owning it to the full arc.</strong> 
-    </p>
+   
+      <p class="hero-line"> HI, I AM </p>
+      <p class="hero-line-indent"> Esther Cho </p>
+                            
   </section>
 
   <!-- About -->
